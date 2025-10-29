@@ -22,45 +22,23 @@ export default class AIChatWebPart extends BaseClientSideWebPart<IAIChatWebPartP
         <div style="padding: 20px; max-width: 800px; margin: 0 auto;">
           <h2 style="margin-bottom: 20px; color: #323130;">🤖 AI 채팅</h2>
           
-          <div id="chatMessages" style="
-            height: 400px; 
-            overflow-y: auto; 
-            border: 1px solid #ddd; 
-            padding: 15px; 
-            margin-bottom: 15px;
-            background: #f9f9f9;
-            border-radius: 4px;
-          ">
-            <div style="text-align: center; color: #888; padding: 20px;">
-              메시지를 입력하고 전송하세요!
+          <div id="chatMessages" class="chat-messages">
+            <div class="welcome-message" style="text-align: center; color: #888; padding: 20px; font-style: italic;">
+              🤖 안녕하세요! 무엇을 도와드릴까요?
             </div>
           </div>
           
-          <div style="display: flex; gap: 10px;">
+          <div class="chat-input-container">
             <input 
               type="text" 
               id="messageInput" 
+              class="chat-input"
               placeholder="메시지를 입력하세요..."
-              style="
-                flex: 1; 
-                padding: 12px; 
-                border: 1px solid #ddd; 
-                border-radius: 4px;
-                font-size: 14px;
-              "
               onkeypress="if(event.key === 'Enter') this.nextElementSibling.click()"
             />
             <button 
               id="sendButton" 
-              style="
-                padding: 12px 24px; 
-                background: #0078d4; 
-                color: white; 
-                border: none; 
-                border-radius: 4px;
-                cursor: pointer;
-                font-size: 14px;
-              "
+              class="chat-send-button"
             >
               전송
             </button>
@@ -109,31 +87,42 @@ export default class AIChatWebPart extends BaseClientSideWebPart<IAIChatWebPartP
   private addMessage(role: string, content: string): void {
     const chatMessages = this.domElement.querySelector('#chatMessages');
     
-    // 처음 메시지면 안내 문구 제거
-    if (chatMessages?.children.length === 1) {
-      chatMessages.innerHTML = '';
+    // 처음 메시지면 안내 문구만 제거 (다른 메시지는 유지)
+    const welcomeMessage = chatMessages?.querySelector('.welcome-message');
+    if (welcomeMessage) {
+      welcomeMessage.remove();
     }
     
     const messageDiv = document.createElement('div');
+    messageDiv.className = 'message-item';
     messageDiv.style.cssText = `
-      margin-bottom: 15px;
-      padding: 12px;
-      border-radius: 8px;
-      background: ${role === 'user' ? '#0078d4' : '#fff'};
-      color: ${role === 'user' ? 'white' : 'black'};
+      margin-bottom: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: ${role === 'user' ? '#0078d4' : '#f5f5f5'};
+      color: ${role === 'user' ? 'white' : '#333'};
       text-align: ${role === 'user' ? 'right' : 'left'};
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-      max-width: 80%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      max-width: 75%;
       margin-left: ${role === 'user' ? 'auto' : '0'};
       margin-right: 0;
       word-wrap: break-word;
+      position: relative;
+      animation: fadeIn 0.3s ease-in;
     `;
     
+    // 시간 표시
+    const now = new Date();
+    const timeString = now.toLocaleTimeString('ko-KR', { 
+      hour: '2-digit', 
+      minute: '2-digit' 
+    });
+    
     messageDiv.innerHTML = `
-      <div style="font-size: 12px; opacity: 0.8; margin-bottom: 4px;">
-        ${role === 'user' ? '나' : 'AI'}
+      <div style="font-size: 11px; opacity: 0.7; margin-bottom: 6px; font-weight: 500;">
+        ${role === 'user' ? '나' : 'AI'} • ${timeString}
       </div>
-      <div>${content}</div>
+      <div style="line-height: 1.4;">${content}</div>
     `;
     
     chatMessages?.appendChild(messageDiv);

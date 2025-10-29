@@ -3,23 +3,23 @@
   "solution": {
     "name": "spfx-hack-client-side-solution",
     "id": "180e3974-b2a5-4017-be45-4e3a5ffab0fc",
-    "version": "1.0.0.1",
+    "version": "1.0.0.3",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,
     "developer": {
-      "name": "Demo Time WebPart",
-      "websiteUrl": "https://github.com/pnp/sp-dev-fx-webparts",
+      "name": "AI Chat WebPart",
+      "websiteUrl": "https://github.com/hozza94/spfx_study",
       "privacyUrl": "",
       "termsOfUseUrl": "",
       "mpnId": "Undefined-1.20.0"
     },
     "metadata": {
       "shortDescription": {
-        "default": "Demo Time - Presentation mode for SharePoint pages"
+        "default": "AI Chat - Azure OpenAI powered chatbot for SharePoint"
       },
       "longDescription": {
-        "default": "Demo Time web part adds presentation mode to any SharePoint page, allowing you to navigate through page sections like slides."
+        "default": "AI Chat web part provides an intelligent chatbot powered by Azure OpenAI Service. Users can interact with AI in Korean language through a modern chat interface integrated with SharePoint."
       },
       "screenshotPaths": [],
       "videoUrl": "",
@@ -30,7 +30,7 @@
         "title": "spfx-hack Feature",
         "description": "The feature that activates elements of the spfx-hack solution.",
         "id": "6b1c14b0-eaa2-4dbb-911c-acd00ba61a41",
-        "version": "1.0.0.1"
+        "version": "1.0.0.3"
       }
     ]
   },
