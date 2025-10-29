@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "ai-chat-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/aiChat/AIChatWebPart.js",
+          "manifest": "./src/webparts/aiChat/AIChatWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "AIChatWebPartStrings": "lib/webparts/aiChat/loc/{locale}.js"
+  }
+}
