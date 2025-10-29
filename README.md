@@ -1,114 +1,83 @@
-# Demo Time
+# AI Chat WebPart for SharePoint
 
-## Summary
+Azure OpenAI와 연결된 AI 채팅 웹파트입니다. SharePoint 페이지에서 실시간 AI 채팅을 제공합니다.
 
-This web part is more a POC created for the SharePoint Hackathon 2025.
-This web part allows you to quickly add presentation mode to any page on your site.
-It has no UI and is not visible after publish, so not edit mode of the page. After adding it to a page and publishing it will add an additional `Play` in the page header.
+## 🚀 주요 기능
 
-![Demo Time start button](assets/demo-time1.png)
+- **실시간 AI 채팅**: Azure OpenAI와 연결된 채팅 인터페이스
+- **한국어 페르소나**: 모든 질문에 한국어로 답변
+- **반응형 UI**: 모바일 친화적인 채팅 인터페이스
+- **Azure Function 연동**: 안전한 API 프록시를 통한 AI 서비스 호출
 
-After we click on the `Play` button the web part will scroll to the first section to the page and will present the `Previous` and `Next` and `Stop` buttons which allow you to navigate through the page sections, treating each section as a slide.
+## 📁 프로젝트 구조
 
-![Demo Time controls](assets/demo-time2.png)
+```
+my-ai-chat-webpart/
+├── src/webparts/aiChat/          # AI 채팅 웹파트 소스코드
+│   ├── AIChatWebPart.ts         # 메인 웹파트 클래스
+│   ├── AIChatService.ts         # AI 서비스 클래스
+│   ├── AIChatWebPart.css        # 스타일시트
+│   └── loc/                     # 다국어 리소스
+├── azure-function-example/       # Azure Function 코드
+│   ├── index-azure-openai.js    # Azure OpenAI 연결 함수
+│   └── function.json            # Function 설정
+├── config/                       # SPFx 설정 파일들
+└── sharepoint/solution/          # 배포 패키지
+```
 
-It is also possible to use a custom `Demo Time` list which you may scaffolding using a CLI for Microsoft 365 script added to this sample. The list allows you to specific a comment which will be shown on a specific page for a specific section.
+## 🛠️ 설치 및 실행
 
-![Demo Time with comments](assets/demo-time3.png)
+### 1. 의존성 설치
+```bash
+npm install
+```
 
-Check it out in action 👇
+### 2. 개발 서버 실행
+```bash
+npm run serve
+```
 
-![Demo Time in action](assets/demo-time-gif1.gif)
+### 3. 프로덕션 빌드
+```bash
+npm run build
+gulp package-solution --ship
+```
 
-![Demo Time in action](assets/demo-time-gif2.gif)
+## 🔧 Azure Function 설정
 
-It is also possible to run this web part using the following keyboard shortcuts:
-`ctrl` + `alt` + `p` - start presentation mode
-`ctrl` + `alt` + `right arrow` - next section
-`ctrl` + `alt` + `left arrow` - previous section
-`ctrl` + `alt` + `s` - stop/end presentation mode
+### 환경 변수 설정
+Azure Function App의 Application Settings에 다음을 추가:
 
-***⚠️ Please be aware***
+- `AZURE_OPENAI_ENDPOINT`: Azure OpenAI 엔드포인트 URL
+- `AZURE_OPENAI_API_KEY`: Azure OpenAI API 키
+- `AZURE_OPENAI_DEPLOYMENT_NAME`: 배포된 모델 이름
 
-This web part is using the page DOM as its API which is totally not recommended and may break without any notice from Microsoft side. The way it was created it will only work on communication sites when a specific class to find the page header was found.
+### CORS 설정
+Azure Portal → Function App → CORS에서 다음 도메인 추가:
+- `https://your-sharepoint-domain.sharepoint.com`
 
-## Compatibility
+## 📦 배포
 
-| :warning: Important          |
-|:---------------------------|
-| Every SPFx version is optimally compatible with specific versions of Node.js. In order to be able to build this sample, you need to ensure that the version of Node on your workstation matches one of the versions listed in this section. This sample will not work on a different version of Node.|
-|Refer to <https://aka.ms/spfx-matrix> for more information on SPFx compatibility.   |
+1. `sharepoint/solution/spfx-hack.sppkg` 파일을 SharePoint App Catalog에 업로드
+2. SharePoint 사이트에서 웹파트 추가
+3. Azure Function URL을 웹파트 설정에 입력
 
-This sample is optimally compatible with the following environment configuration:
+## 🎯 사용법
 
-![SPFx 1.20.2](https://img.shields.io/badge/SPFx-1.20.2-green.svg)
-![Node.js v18](https://img.shields.io/badge/Node.js-v18-green.svg)
-![Compatible with SharePoint Online](https://img.shields.io/badge/SharePoint%20Online-Compatible-green.svg)
-![Does not work with SharePoint 2019](https://img.shields.io/badge/SharePoint%20Server%202019-Incompatible-red.svg "SharePoint Server 2019 requires SPFx 1.4.1 or lower")
-![Does not work with SharePoint 2016 (Feature Pack 2)](https://img.shields.io/badge/SharePoint%20Server%202016%20(Feature%20Pack%202)-Incompatible-red.svg "SharePoint Server 2016 Feature Pack 2 requires SPFx 1.1")
-![Local Workbench Unsupported](https://img.shields.io/badge/Local%20Workbench-Unsupported-red.svg "Local workbench is no longer available as of SPFx 1.13 and above")
-![Hosted Workbench Compatible](https://img.shields.io/badge/Hosted%20Workbench-Compatible-green.svg)
-![Compatible with Remote Containers](https://img.shields.io/badge/Remote%20Containers-Compatible-green.svg)
+1. SharePoint 페이지 편집 모드에서 "+" 버튼 클릭
+2. "AI Chat" 웹파트 검색 후 추가
+3. 채팅 인터페이스에서 메시지 입력 및 전송
 
-## Applies to
+## 🔒 보안
 
-* [SharePoint Framework](https://learn.microsoft.com/sharepoint/dev/spfx/sharepoint-framework-overview)
-* [Microsoft 365 tenant](https://learn.microsoft.com/sharepoint/dev/spfx/set-up-your-development-environment)
+- Azure Function을 통한 안전한 API 호출
+- SharePoint 인증과 연동된 HTTP 클라이언트 사용
+- CORS 정책을 통한 도메인 제한
 
-> Get your own free development tenant by subscribing to [Microsoft 365 developer program](https://aka.ms/m365/devprogram)
+## 📝 라이선스
 
-## Contributors
+MIT License
 
-* [Adam Wójcik](https://github.com/Adam-it)
+## 🤝 기여
 
-## Version history
-
-|Version|Date|Comments|
-|-------|----|--------|
-|1.0|March 16, 2025|Initial release|
-
-## Minimal path to awesome
-
-* Clone this repository (or [download this solution as a .ZIP file](https://pnp.github.io/download-partial/?url=https://github.com/pnp/sp-dev-fx-webparts/tree/main/samples/js-demo-time) then unzip it)
-* From your command line, change your current directory to the directory containing this sample (`js-demo-time`, located under `samples`)
-* in the command line run:
-  * `npm install`
-  * `gulp serve`
-
-Additionally to set comments for each section of a page you need to create the `Demo Time` list. You may do that using the PowerShell script added in the `scripts` folder. It uses [CLI for Microsoft 365](https://pnp.github.io/cli-microsoft365/) commands which you need to have installed beforehand.
-After you add the list to the site you may just populate it with comments for each section of every page you want and then the demo time web part during play mode will automatically find and show the comment for the current section.
-
-> This sample can also be opened with [VS Code Remote Development](https://code.visualstudio.com/docs/remote/remote-overview). Visit <https://aka.ms/spfx-devcontainer> for further instructions.
-
-## Features
-
-Description of the web part with possible additional details than in short summary.
-This Web Part illustrates the following concepts on top of the SharePoint Framework:
-
-* read content from a SharePoint List
-* hack (not recommended) to inject your own HTML to the page DOM
-
-## Help
-
-Search for:
-@Adam-it
-
-We do not support samples, but this community is always willing to help, and we want to improve these samples. We use GitHub to track issues, which makes it easy for  community members to volunteer their time and help resolve issues.
-
-If you're having issues building the solution, please run [spfx doctor](https://pnp.github.io/cli-microsoft365/cmd/spfx/spfx-doctor/) from within the solution folder to diagnose incompatibility issues with your environment.
-
-You can try looking at [issues related to this sample](https://github.com/pnp/sp-dev-fx-webparts/issues?q=label%3A%22sample%3A%20js-demo-time%22) to see if anybody else is having the same issues.
-
-You can also try looking at [discussions related to this sample](https://github.com/pnp/sp-dev-fx-webparts/discussions?discussions_q=js-demo-time) and see what the community is saying.
-
-If you encounter any issues using this sample, [create a new issue](https://github.com/pnp/sp-dev-fx-webparts/issues/new?assignees=&labels=Needs%3A+Triage+%3Amag%3A%2Ctype%3Abug-suspected%2Csample%3A%20js-demo-time&template=bug-report.yml&sample=js-demo-time&authors=@Adam-it&title=js-demo-time%20-%20).
-
-For questions regarding this sample, [create a new question](https://github.com/pnp/sp-dev-fx-webparts/issues/new?assignees=&labels=Needs%3A+Triage+%3Amag%3A%2Ctype%3Aquestion%2Csample%3A%20js-demo-time&template=question.yml&sample=js-demo-time&authors=@Adam-it&title=js-demo-time%20-%20).
-
-Finally, if you have an idea for improvement, [make a suggestion](https://github.com/pnp/sp-dev-fx-webparts/issues/new?assignees=&labels=Needs%3A+Triage+%3Amag%3A%2Ctype%3Aenhancement%2Csample%3A%20js-demo-time&template=suggestion.yml&sample=js-demo-time&authors=@Adam-it&title=js-demo-time%20-%20).
-
-## Disclaimer
-
-**THIS CODE IS PROVIDED *AS IS* WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, MERCHANTABILITY, OR NON-INFRINGEMENT.**
-
-<img src="https://m365-visitor-stats.azurewebsites.net/sp-dev-fx-webparts/samples/js-demo-time" />
+이슈나 개선사항이 있으면 언제든지 제보해주세요!
